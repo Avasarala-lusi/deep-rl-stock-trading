@@ -1,0 +1,23 @@
+{
+  "memory_size": 50000,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "gamma": 0.99,
+  "epsilon_start": 1.0,
+  "epsilon_end": 0.01,
+  "epsilon_decay": 0.998,
+  "target_update": 5,
+  "max_norm": 1.0,
+  "num_episide": 3000,
+  "max_step": 300,
+  "evaluation_max_step": 300,
+  "train_freq": 1,
+  "target_update_steps": null,
+  "loss_fn": "huber",
+  "episode_length": 252,
+  "units_layer1": 128,
+  "units_layer2": 128,
+  "save_path": "ddqn_nvda.pth",
+  "ppo_timesteps": 300000,
+  "td3_timesteps": 300000
+}
