@@ -1,0 +1,646 @@
+{
+  "run_id": "20260429_070936",
+  "config": {
+    "ddqn": {
+      "memory_size": 50000,
+      "batch_size": 128,
+      "lr": 0.0003,
+      "gamma": 0.99,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.01,
+      "epsilon_decay": 0.95,
+      "target_update": 5,
+      "max_norm": 1.0,
+      "num_episide": 30,
+      "max_step": 100,
+      "evaluation_max_step": 252,
+      "train_freq": 4,
+      "target_update_steps": null,
+      "loss_fn": "huber",
+      "episode_length": 252,
+      "units_layer1": 128,
+      "units_layer2": 128,
+      "save_path": "ddqn_nvda.pth"
+    },
+    "ppo": {
+      "timesteps": 5000,
+      "learning_rate": 0.0003,
+      "n_steps": 1024,
+      "batch_size": 64,
+      "n_epochs": 4,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "value_coef": 0.5,
+      "entropy_coef": 0.01,
+      "max_grad_norm": 0.5,
+      "hidden_dim": 128
+    },
+    "td3": {
+      "timesteps": 5000,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "tau": 0.005,
+      "buffer_size": 100000,
+      "batch_size": 128,
+      "learning_starts": 1000,
+      "policy_delay": 2,
+      "exploration_noise": 0.1,
+      "target_policy_noise": 0.2,
+      "target_noise_clip": 0.1,
+      "hidden_dim": 128
+    },
+    "sac": {
+      "timesteps": 5000,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "tau": 0.005,
+      "buffer_size": 100000,
+      "batch_size": 128,
+      "learning_starts": 1000,
+      "hidden_dim": 128,
+      "initial_alpha": 0.2,
+      "auto_entropy": true,
+      "target_entropy": null
+    },
+    "env": {
+      "cash_drag_coef": 0.0001,
+      "turnover_penalty": 0.001,
+      "reward_scale": 100.0,
+      "uptrend_hold_reward": 0.001,
+      "uptrend_cash_penalty": 0.001,
+      "downtrend_cash_reward": 0.002,
+      "downtrend_hold_penalty": 0.002
+    },
+    "multi": {
+      "tickers": [
+        "NVDA",
+        "JPM",
+        "JNJ"
+      ]
+    },
+    "memory_size": 50000,
+    "batch_size": 128,
+    "lr": 0.0003,
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.01,
+    "epsilon_decay": 0.95,
+    "target_update": 5,
+    "max_norm": 1.0,
+    "num_episide": 30,
+    "max_step": 100,
+    "evaluation_max_step": 252,
+    "train_freq": 4,
+    "target_update_steps": null,
+    "loss_fn": "huber",
+    "episode_length": 252,
+    "units_layer1": 128,
+    "units_layer2": 128,
+    "save_path": "ddqn_nvda.pth",
+    "ppo_timesteps": 5000,
+    "td3_timesteps": 5000,
+    "sac_timesteps": 5000
+  },
+  "metadata": {
+    "ddqn": {
+      "normal": {
+        "seed": 42,
+        "algorithm": "ddqn",
+        "window": "normal",
+        "context": "Normal market",
+        "dates": {
+          "train": {
+            "start": "2010-02-02",
+            "end": "2016-12-30",
+            "days": 1742
+          },
+          "validation": {
+            "start": "2017-01-03",
+            "end": "2017-12-29",
+            "days": 251
+          },
+          "test": {
+            "start": "2018-01-02",
+            "end": "2019-12-31",
+            "days": 503
+          }
+        },
+        "training_budget": {
+          "timesteps": 3000,
+          "episodes": 30,
+          "max_step": 100
+        },
+        "reward_config": {
+          "fee_rate": 0.001,
+          "cash_drag_coef": 0.0001,
+          "turnover_penalty": 0.001,
+          "reward_scale": 100.0,
+          "trend_hold_coef": 0.0,
+          "trend_cash_penalty": 0.0,
+          "uptrend_hold_reward": 0.001,
+          "uptrend_cash_penalty": 0.001,
+          "downtrend_cash_reward": 0.002,
+          "downtrend_hold_penalty": 0.002,
+          "market_crash_threshold": -0.02
+        },
+        "model_path": "results/20260429_070936/models/ddqn_nvda_normal.pth",
+        "turbulence": {
+          "entry_threshold": 19.159632124460252,
+          "exit_threshold": 7.155540544515558
+        }
+      }
+    },
+    "ppo": {
+      "normal": {
+        "seed": 42,
+        "algorithm": "ppo",
+        "window": "normal",
+        "context": "Normal market",
+        "dates": {
+          "train": {
+            "start": "2010-02-02",
+            "end": "2016-12-30",
+            "days": 1742
+          },
+          "validation": {
+            "start": "2017-01-03",
+            "end": "2017-12-29",
+            "days": 251
+          },
+          "test": {
+            "start": "2018-01-02",
+            "end": "2019-12-31",
+            "days": 503
+          }
+        },
+        "training_budget": {
+          "timesteps": 5000,
+          "episodes": null,
+          "max_step": null
+        },
+        "reward_config": {
+          "fee_rate": 0.001,
+          "cash_drag_coef": 0.0001,
+          "turnover_penalty": 0.001,
+          "reward_scale": 100.0,
+          "trend_hold_coef": 0.0,
+          "trend_cash_penalty": 0.0,
+          "uptrend_hold_reward": 0.001,
+          "uptrend_cash_penalty": 0.001,
+          "downtrend_cash_reward": 0.002,
+          "downtrend_hold_penalty": 0.002,
+          "market_crash_threshold": -0.02
+        },
+        "model_path": "results/20260429_070936/models/ppo_nvda_normal.pth",
+        "turbulence": {
+          "entry_threshold": 19.159632124460252,
+          "exit_threshold": 7.155540544515558
+        }
+      }
+    },
+    "ppo_multi": {
+      "normal": {
+        "seed": 42,
+        "algorithm": "ppo_multi",
+        "window": "normal",
+        "context": "Normal market",
+        "dates": {
+          "train": {
+            "start": "2010-02-02",
+            "end": "2016-12-30",
+            "days": 1742
+          },
+          "validation": {
+            "start": "2017-01-03",
+            "end": "2017-12-29",
+            "days": 251
+          },
+          "test": {
+            "start": "2018-01-02",
+            "end": "2019-12-31",
+            "days": 503
+          }
+        },
+        "training_budget": {
+          "timesteps": 5000,
+          "episodes": null,
+          "max_step": null
+        },
+        "reward_config": {
+          "fee_rate": 0.001,
+          "cash_drag_coef": null,
+          "turnover_penalty": 0.001,
+          "reward_scale": 100.0,
+          "trend_hold_coef": null,
+          "trend_cash_penalty": null,
+          "uptrend_hold_reward": null,
+          "uptrend_cash_penalty": null,
+          "downtrend_cash_reward": null,
+          "downtrend_hold_penalty": null,
+          "market_crash_threshold": null
+        },
+        "model_path": "results/20260429_070936/models/ppo_multi_normal.pth",
+        "turbulence": {
+          "entry_threshold": null,
+          "exit_threshold": null
+        }
+      }
+    },
+    "td3_multi": {
+      "normal": {
+        "seed": 42,
+        "algorithm": "td3_multi",
+        "window": "normal",
+        "context": "Normal market",
+        "dates": {
+          "train": {
+            "start": "2010-02-02",
+            "end": "2016-12-30",
+            "days": 1742
+          },
+          "validation": {
+            "start": "2017-01-03",
+            "end": "2017-12-29",
+            "days": 251
+          },
+          "test": {
+            "start": "2018-01-02",
+            "end": "2019-12-31",
+            "days": 503
+          }
+        },
+        "training_budget": {
+          "timesteps": 5000,
+          "episodes": null,
+          "max_step": null
+        },
+        "reward_config": {
+          "fee_rate": 0.001,
+          "cash_drag_coef": null,
+          "turnover_penalty": 0.001,
+          "reward_scale": 100.0,
+          "trend_hold_coef": null,
+          "trend_cash_penalty": null,
+          "uptrend_hold_reward": null,
+          "uptrend_cash_penalty": null,
+          "downtrend_cash_reward": null,
+          "downtrend_hold_penalty": null,
+          "market_crash_threshold": null
+        },
+        "model_path": "results/20260429_070936/models/td3_multi_normal.pth",
+        "turbulence": {
+          "entry_threshold": null,
+          "exit_threshold": null
+        }
+      }
+    },
+    "sac_multi": {
+      "normal": {
+        "seed": 42,
+        "algorithm": "sac_multi",
+        "window": "normal",
+        "context": "Normal market",
+        "dates": {
+          "train": {
+            "start": "2010-02-02",
+            "end": "2016-12-30",
+            "days": 1742
+          },
+          "validation": {
+            "start": "2017-01-03",
+            "end": "2017-12-29",
+            "days": 251
+          },
+          "test": {
+            "start": "2018-01-02",
+            "end": "2019-12-31",
+            "days": 503
+          }
+        },
+        "training_budget": {
+          "timesteps": 5000,
+          "episodes": null,
+          "max_step": null
+        },
+        "reward_config": {
+          "fee_rate": 0.001,
+          "cash_drag_coef": null,
+          "turnover_penalty": 0.001,
+          "reward_scale": 100.0,
+          "trend_hold_coef": null,
+          "trend_cash_penalty": null,
+          "uptrend_hold_reward": null,
+          "uptrend_cash_penalty": null,
+          "downtrend_cash_reward": null,
+          "downtrend_hold_penalty": null,
+          "market_crash_threshold": null
+        },
+        "model_path": "results/20260429_070936/models/sac_multi_normal.pth",
+        "turbulence": {
+          "entry_threshold": null,
+          "exit_threshold": null
+        }
+      }
+    }
+  },
+  "windows": {
+    "normal": {
+      "ensemble_single": "ppo",
+      "ensemble_multi": "ppo_multi",
+      "val_sharpes": {
+        "ddqn": 0.937,
+        "ppo": 1.729,
+        "ppo_multi": 2.432,
+        "td3_multi": 1.933,
+        "sac_multi": 2.18
+      },
+      "validation": {
+        "ddqn": {
+          "total_return": 30.69,
+          "annualized_return": 30.83,
+          "sharpe_ratio": 0.937,
+          "max_drawdown": -19.59,
+          "volatility": 28.81,
+          "final_value": 1.3069
+        },
+        "ppo": {
+          "total_return": 40.54,
+          "annualized_return": 40.73,
+          "sharpe_ratio": 1.729,
+          "max_drawdown": -9.95,
+          "volatility": 19.84,
+          "final_value": 1.4054
+        },
+        "ppo_multi": {
+          "total_return": 48.03,
+          "annualized_return": 48.26,
+          "sharpe_ratio": 2.432,
+          "max_drawdown": -7.24,
+          "volatility": 16.26,
+          "final_value": 1.4803
+        },
+        "td3_multi": {
+          "total_return": 39.66,
+          "annualized_return": 39.85,
+          "sharpe_ratio": 1.933,
+          "max_drawdown": -11.22,
+          "volatility": 17.42,
+          "final_value": 1.3966
+        },
+        "sac_multi": {
+          "total_return": 47.96,
+          "annualized_return": 48.19,
+          "sharpe_ratio": 2.18,
+          "max_drawdown": -8.1,
+          "volatility": 18.12,
+          "final_value": 1.4796
+        }
+      },
+      "diagnostics": {
+        "ddqn_train": {
+          "avg_weight": 0.5675,
+          "median_weight": 0.75,
+          "cash_days_pct": 20.22,
+          "active_cash_days_pct": 19.87,
+          "full_position_days_pct": 24.81,
+          "risk_off_days_pct": 0.34,
+          "uptrend_active_days_pct": 47.62,
+          "avg_trend_strength": 0.4275,
+          "avg_weight_uptrend_days": 0.7334,
+          "avg_weight_non_uptrend_days": 0.4167,
+          "avg_turnover": 0.193,
+          "annualized_turnover": 48.63,
+          "missed_stock_up_days_pct": 9.53,
+          "protected_stock_down_days_pct": 10.63,
+          "avg_weight_stock_up_days": 0.5791,
+          "avg_weight_stock_down_days": 0.5518,
+          "avg_weight_market_up_days": 0.5719,
+          "avg_weight_market_down_days": 0.5619,
+          "avg_weight_after_stock_up_days": 0.5693,
+          "avg_weight_after_stock_down_days": 0.5627,
+          "max_turbulence": 288.3303,
+          "avg_weight_low_rsi_q20": 0.366,
+          "avg_weight_high_rsi_q80": 0.7314,
+          "avg_weight_low_price_sma_q20": 0.3539,
+          "avg_weight_high_price_sma_q80": 0.6719,
+          "avg_weight_high_adx_q80": 0.6497
+        },
+        "ddqn_val": {
+          "avg_weight": 0.65,
+          "median_weight": 0.75,
+          "cash_days_pct": 8.8,
+          "active_cash_days_pct": 8.8,
+          "full_position_days_pct": 11.6,
+          "risk_off_days_pct": 0.0,
+          "uptrend_active_days_pct": 50.4,
+          "avg_trend_strength": 0.4756,
+          "avg_weight_uptrend_days": 0.6825,
+          "avg_weight_non_uptrend_days": 0.6169,
+          "avg_turnover": 0.074,
+          "annualized_turnover": 18.65,
+          "missed_stock_up_days_pct": 6.0,
+          "protected_stock_down_days_pct": 2.8,
+          "avg_weight_stock_up_days": 0.625,
+          "avg_weight_stock_down_days": 0.6808,
+          "avg_weight_market_up_days": 0.6532,
+          "avg_weight_market_down_days": 0.6449,
+          "avg_weight_after_stock_up_days": 0.6322,
+          "avg_weight_after_stock_down_days": 0.6689,
+          "max_turbulence": 0.0,
+          "avg_weight_low_rsi_q20": 0.55,
+          "avg_weight_high_rsi_q80": 0.6,
+          "avg_weight_low_price_sma_q20": 0.6,
+          "avg_weight_high_price_sma_q80": 0.53,
+          "avg_weight_high_adx_q80": 0.59
+        },
+        "ppo_train": {
+          "avg_weight": 0.497,
+          "median_weight": 0.5036,
+          "cash_days_pct": 0.34,
+          "active_cash_days_pct": 0.0,
+          "full_position_days_pct": 0.0,
+          "risk_off_days_pct": 0.34,
+          "uptrend_active_days_pct": 47.62,
+          "avg_trend_strength": 0.4275,
+          "avg_weight_uptrend_days": 0.4872,
+          "avg_weight_non_uptrend_days": 0.5059,
+          "avg_turnover": 0.0098,
+          "annualized_turnover": 2.46,
+          "missed_stock_up_days_pct": 0.11,
+          "protected_stock_down_days_pct": 0.23,
+          "avg_weight_stock_up_days": 0.4977,
+          "avg_weight_stock_down_days": 0.496,
+          "avg_weight_market_up_days": 0.4979,
+          "avg_weight_market_down_days": 0.4957,
+          "avg_weight_after_stock_up_days": 0.4926,
+          "avg_weight_after_stock_down_days": 0.5016,
+          "max_turbulence": 288.3303,
+          "avg_weight_low_rsi_q20": 0.5081,
+          "avg_weight_high_rsi_q80": 0.4613,
+          "avg_weight_low_price_sma_q20": 0.5026,
+          "avg_weight_high_price_sma_q80": 0.4633,
+          "avg_weight_high_adx_q80": 0.464
+        },
+        "ppo_val": {
+          "avg_weight": 0.4937,
+          "median_weight": 0.4958,
+          "cash_days_pct": 0.0,
+          "active_cash_days_pct": 0.0,
+          "full_position_days_pct": 0.0,
+          "risk_off_days_pct": 0.0,
+          "uptrend_active_days_pct": 50.4,
+          "avg_trend_strength": 0.4756,
+          "avg_weight_uptrend_days": 0.4844,
+          "avg_weight_non_uptrend_days": 0.5032,
+          "avg_turnover": 0.0093,
+          "annualized_turnover": 2.35,
+          "missed_stock_up_days_pct": 0.0,
+          "protected_stock_down_days_pct": 0.0,
+          "avg_weight_stock_up_days": 0.4949,
+          "avg_weight_stock_down_days": 0.4922,
+          "avg_weight_market_up_days": 0.4939,
+          "avg_weight_market_down_days": 0.4934,
+          "avg_weight_after_stock_up_days": 0.4896,
+          "avg_weight_after_stock_down_days": 0.4988,
+          "max_turbulence": 0.0,
+          "avg_weight_low_rsi_q20": 0.5072,
+          "avg_weight_high_rsi_q80": 0.4596,
+          "avg_weight_low_price_sma_q20": 0.5093,
+          "avg_weight_high_price_sma_q80": 0.4597,
+          "avg_weight_high_adx_q80": 0.4653
+        },
+        "ppo_multi_train": {
+          "avg_max_asset_weight": 0.3598,
+          "weight_concentration": 0.3348,
+          "avg_turnover": 0.011,
+          "annualized_turnover": 2.77,
+          "avg_weight_NVDA": 0.3597,
+          "avg_weight_JPM": 0.32,
+          "avg_weight_JNJ": 0.3202
+        },
+        "ppo_multi_val": {
+          "avg_max_asset_weight": 0.3564,
+          "weight_concentration": 0.3345,
+          "avg_turnover": 0.0114,
+          "annualized_turnover": 2.87,
+          "avg_weight_NVDA": 0.3564,
+          "avg_weight_JPM": 0.3232,
+          "avg_weight_JNJ": 0.3204
+        },
+        "td3_multi_train": {
+          "avg_max_asset_weight": 0.6687,
+          "weight_concentration": 0.5992,
+          "avg_turnover": 0.4736,
+          "annualized_turnover": 119.34,
+          "avg_weight_NVDA": 0.2549,
+          "avg_weight_JPM": 0.4069,
+          "avg_weight_JNJ": 0.3382
+        },
+        "td3_multi_val": {
+          "avg_max_asset_weight": 0.6927,
+          "weight_concentration": 0.6145,
+          "avg_turnover": 0.3924,
+          "annualized_turnover": 98.88,
+          "avg_weight_NVDA": 0.1733,
+          "avg_weight_JPM": 0.5932,
+          "avg_weight_JNJ": 0.2335
+        },
+        "sac_multi_train": {
+          "avg_max_asset_weight": 0.5032,
+          "weight_concentration": 0.4083,
+          "avg_turnover": 0.1803,
+          "annualized_turnover": 45.44,
+          "avg_weight_NVDA": 0.3918,
+          "avg_weight_JPM": 0.2967,
+          "avg_weight_JNJ": 0.3115
+        },
+        "sac_multi_val": {
+          "avg_max_asset_weight": 0.4759,
+          "weight_concentration": 0.3837,
+          "avg_turnover": 0.141,
+          "annualized_turnover": 35.53,
+          "avg_weight_NVDA": 0.3916,
+          "avg_weight_JPM": 0.3507,
+          "avg_weight_JNJ": 0.2577
+        }
+      },
+      "test": {
+        "ddqn": {
+          "total_return": 49.4,
+          "annualized_return": 22.28,
+          "sharpe_ratio": 0.627,
+          "max_drawdown": -30.06,
+          "volatility": 32.16,
+          "final_value": 1.494
+        },
+        "ppo": {
+          "total_return": 18.06,
+          "annualized_return": 8.67,
+          "sharpe_ratio": 0.374,
+          "max_drawdown": -32.02,
+          "volatility": 22.3,
+          "final_value": 1.1806
+        },
+        "ppo_multi": {
+          "total_return": 26.15,
+          "annualized_return": 12.34,
+          "sharpe_ratio": 0.5,
+          "max_drawdown": -32.37,
+          "volatility": 23.34,
+          "final_value": 1.2615
+        },
+        "td3_multi": {
+          "total_return": -5.05,
+          "annualized_return": -2.56,
+          "sharpe_ratio": -0.108,
+          "max_drawdown": -35.13,
+          "volatility": 24.18,
+          "final_value": 0.9495
+        },
+        "sac_multi": {
+          "total_return": 6.8,
+          "annualized_return": 3.35,
+          "sharpe_ratio": 0.139,
+          "max_drawdown": -33.39,
+          "volatility": 23.85,
+          "final_value": 1.068
+        }
+      },
+      "baselines": {
+        "nvda": {
+          "total_return": 18.83,
+          "annualized_return": 9.03,
+          "sharpe_ratio": 0.189,
+          "max_drawdown": -56.04,
+          "volatility": 45.84,
+          "final_value": 1.1871
+        },
+        "spy_single": {
+          "total_return": 24.34,
+          "annualized_return": 11.53,
+          "sharpe_ratio": 0.73,
+          "max_drawdown": -19.35,
+          "volatility": 14.99,
+          "final_value": 1.2434
+        },
+        "equal_weight": {
+          "total_return": 21.9,
+          "annualized_return": 10.43,
+          "sharpe_ratio": 0.454,
+          "max_drawdown": -31.8,
+          "volatility": 21.87,
+          "final_value": 1.2177
+        },
+        "spy_multi": {
+          "total_return": 24.34,
+          "annualized_return": 11.53,
+          "sharpe_ratio": 0.73,
+          "max_drawdown": -19.35,
+          "volatility": 14.99,
+          "final_value": 1.2434
+        }
+      }
+    }
+  }
+}

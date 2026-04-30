@@ -1,0 +1,852 @@
+{
+  "ddqn": {
+    "normal": {
+      "seed": 42,
+      "algorithm": "ddqn",
+      "window": "normal",
+      "context": "Normal market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2016-12-30",
+          "days": 1742
+        },
+        "validation": {
+          "start": "2017-01-03",
+          "end": "2017-12-29",
+          "days": 251
+        },
+        "test": {
+          "start": "2018-01-02",
+          "end": "2019-12-31",
+          "days": 503
+        }
+      },
+      "training_budget": {
+        "timesteps": 600000,
+        "episodes": 2000,
+        "max_step": 300
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ddqn_nvda_normal.pth",
+      "turbulence": {
+        "entry_threshold": 19.16000998785423,
+        "exit_threshold": 7.1551205688167645
+      }
+    },
+    "covid": {
+      "seed": 42,
+      "algorithm": "ddqn",
+      "window": "covid",
+      "context": "COVID crash + recovery",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2018-12-31",
+          "days": 2244
+        },
+        "validation": {
+          "start": "2019-01-02",
+          "end": "2019-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2020-01-02",
+          "end": "2021-12-31",
+          "days": 505
+        }
+      },
+      "training_budget": {
+        "timesteps": 600000,
+        "episodes": 2000,
+        "max_step": 300
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ddqn_nvda_covid.pth",
+      "turbulence": {
+        "entry_threshold": 21.17928237181221,
+        "exit_threshold": 7.624885118172678
+      }
+    },
+    "bear": {
+      "seed": 42,
+      "algorithm": "ddqn",
+      "window": "bear",
+      "context": "Rate hikes + bear market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2020-12-31",
+          "days": 2749
+        },
+        "validation": {
+          "start": "2021-01-04",
+          "end": "2021-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2022-01-03",
+          "end": "2023-12-29",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 600000,
+        "episodes": 2000,
+        "max_step": 300
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ddqn_nvda_bear.pth",
+      "turbulence": {
+        "entry_threshold": 23.965502408427724,
+        "exit_threshold": 8.055599133753802
+      }
+    },
+    "ai_bull": {
+      "seed": 42,
+      "algorithm": "ddqn",
+      "window": "ai_bull",
+      "context": "AI-driven bull market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2022-12-30",
+          "days": 3252
+        },
+        "validation": {
+          "start": "2023-01-03",
+          "end": "2023-12-29",
+          "days": 250
+        },
+        "test": {
+          "start": "2024-01-02",
+          "end": "2025-12-30",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 600000,
+        "episodes": 2000,
+        "max_step": 300
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ddqn_nvda_ai_bull.pth",
+      "turbulence": {
+        "entry_threshold": 21.56703366203781,
+        "exit_threshold": 8.142190835742104
+      }
+    }
+  },
+  "ppo": {
+    "normal": {
+      "seed": 42,
+      "algorithm": "ppo",
+      "window": "normal",
+      "context": "Normal market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2016-12-30",
+          "days": 1742
+        },
+        "validation": {
+          "start": "2017-01-03",
+          "end": "2017-12-29",
+          "days": 251
+        },
+        "test": {
+          "start": "2018-01-02",
+          "end": "2019-12-31",
+          "days": 503
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ppo_nvda_normal.pth",
+      "turbulence": {
+        "entry_threshold": 19.16000998785423,
+        "exit_threshold": 7.1551205688167645
+      }
+    },
+    "covid": {
+      "seed": 42,
+      "algorithm": "ppo",
+      "window": "covid",
+      "context": "COVID crash + recovery",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2018-12-31",
+          "days": 2244
+        },
+        "validation": {
+          "start": "2019-01-02",
+          "end": "2019-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2020-01-02",
+          "end": "2021-12-31",
+          "days": 505
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ppo_nvda_covid.pth",
+      "turbulence": {
+        "entry_threshold": 21.17928237181221,
+        "exit_threshold": 7.624885118172678
+      }
+    },
+    "bear": {
+      "seed": 42,
+      "algorithm": "ppo",
+      "window": "bear",
+      "context": "Rate hikes + bear market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2020-12-31",
+          "days": 2749
+        },
+        "validation": {
+          "start": "2021-01-04",
+          "end": "2021-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2022-01-03",
+          "end": "2023-12-29",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ppo_nvda_bear.pth",
+      "turbulence": {
+        "entry_threshold": 23.965502408427724,
+        "exit_threshold": 8.055599133753802
+      }
+    },
+    "ai_bull": {
+      "seed": 42,
+      "algorithm": "ppo",
+      "window": "ai_bull",
+      "context": "AI-driven bull market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2022-12-30",
+          "days": 3252
+        },
+        "validation": {
+          "start": "2023-01-03",
+          "end": "2023-12-29",
+          "days": 250
+        },
+        "test": {
+          "start": "2024-01-02",
+          "end": "2025-12-30",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": 0.0001,
+        "turnover_penalty": 0.001,
+        "reward_scale": 100.0,
+        "trend_hold_coef": 0.0,
+        "trend_cash_penalty": 0.0,
+        "market_crash_threshold": -0.02
+      },
+      "model_path": "results/20260429_004006/models/ppo_nvda_ai_bull.pth",
+      "turbulence": {
+        "entry_threshold": 21.56703366203781,
+        "exit_threshold": 8.142190835742104
+      }
+    }
+  },
+  "ppo_multi": {
+    "normal": {
+      "seed": 42,
+      "algorithm": "ppo_multi",
+      "window": "normal",
+      "context": "Normal market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2016-12-30",
+          "days": 1742
+        },
+        "validation": {
+          "start": "2017-01-03",
+          "end": "2017-12-29",
+          "days": 251
+        },
+        "test": {
+          "start": "2018-01-02",
+          "end": "2019-12-31",
+          "days": 503
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/ppo_multi_normal.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "covid": {
+      "seed": 42,
+      "algorithm": "ppo_multi",
+      "window": "covid",
+      "context": "COVID crash + recovery",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2018-12-31",
+          "days": 2244
+        },
+        "validation": {
+          "start": "2019-01-02",
+          "end": "2019-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2020-01-02",
+          "end": "2021-12-31",
+          "days": 505
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/ppo_multi_covid.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "bear": {
+      "seed": 42,
+      "algorithm": "ppo_multi",
+      "window": "bear",
+      "context": "Rate hikes + bear market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2020-12-31",
+          "days": 2749
+        },
+        "validation": {
+          "start": "2021-01-04",
+          "end": "2021-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2022-01-03",
+          "end": "2023-12-29",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/ppo_multi_bear.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "ai_bull": {
+      "seed": 42,
+      "algorithm": "ppo_multi",
+      "window": "ai_bull",
+      "context": "AI-driven bull market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2022-12-30",
+          "days": 3252
+        },
+        "validation": {
+          "start": "2023-01-03",
+          "end": "2023-12-29",
+          "days": 250
+        },
+        "test": {
+          "start": "2024-01-02",
+          "end": "2025-12-30",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/ppo_multi_ai_bull.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    }
+  },
+  "td3_multi": {
+    "normal": {
+      "seed": 42,
+      "algorithm": "td3_multi",
+      "window": "normal",
+      "context": "Normal market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2016-12-30",
+          "days": 1742
+        },
+        "validation": {
+          "start": "2017-01-03",
+          "end": "2017-12-29",
+          "days": 251
+        },
+        "test": {
+          "start": "2018-01-02",
+          "end": "2019-12-31",
+          "days": 503
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/td3_multi_normal.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "covid": {
+      "seed": 42,
+      "algorithm": "td3_multi",
+      "window": "covid",
+      "context": "COVID crash + recovery",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2018-12-31",
+          "days": 2244
+        },
+        "validation": {
+          "start": "2019-01-02",
+          "end": "2019-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2020-01-02",
+          "end": "2021-12-31",
+          "days": 505
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/td3_multi_covid.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "bear": {
+      "seed": 42,
+      "algorithm": "td3_multi",
+      "window": "bear",
+      "context": "Rate hikes + bear market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2020-12-31",
+          "days": 2749
+        },
+        "validation": {
+          "start": "2021-01-04",
+          "end": "2021-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2022-01-03",
+          "end": "2023-12-29",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/td3_multi_bear.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "ai_bull": {
+      "seed": 42,
+      "algorithm": "td3_multi",
+      "window": "ai_bull",
+      "context": "AI-driven bull market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2022-12-30",
+          "days": 3252
+        },
+        "validation": {
+          "start": "2023-01-03",
+          "end": "2023-12-29",
+          "days": 250
+        },
+        "test": {
+          "start": "2024-01-02",
+          "end": "2025-12-30",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/td3_multi_ai_bull.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    }
+  },
+  "sac_multi": {
+    "normal": {
+      "seed": 42,
+      "algorithm": "sac_multi",
+      "window": "normal",
+      "context": "Normal market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2016-12-30",
+          "days": 1742
+        },
+        "validation": {
+          "start": "2017-01-03",
+          "end": "2017-12-29",
+          "days": 251
+        },
+        "test": {
+          "start": "2018-01-02",
+          "end": "2019-12-31",
+          "days": 503
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/sac_multi_normal.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "covid": {
+      "seed": 42,
+      "algorithm": "sac_multi",
+      "window": "covid",
+      "context": "COVID crash + recovery",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2018-12-31",
+          "days": 2244
+        },
+        "validation": {
+          "start": "2019-01-02",
+          "end": "2019-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2020-01-02",
+          "end": "2021-12-31",
+          "days": 505
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/sac_multi_covid.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "bear": {
+      "seed": 42,
+      "algorithm": "sac_multi",
+      "window": "bear",
+      "context": "Rate hikes + bear market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2020-12-31",
+          "days": 2749
+        },
+        "validation": {
+          "start": "2021-01-04",
+          "end": "2021-12-31",
+          "days": 252
+        },
+        "test": {
+          "start": "2022-01-03",
+          "end": "2023-12-29",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/sac_multi_bear.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    },
+    "ai_bull": {
+      "seed": 42,
+      "algorithm": "sac_multi",
+      "window": "ai_bull",
+      "context": "AI-driven bull market",
+      "dates": {
+        "train": {
+          "start": "2010-02-02",
+          "end": "2022-12-30",
+          "days": 3252
+        },
+        "validation": {
+          "start": "2023-01-03",
+          "end": "2023-12-29",
+          "days": 250
+        },
+        "test": {
+          "start": "2024-01-02",
+          "end": "2025-12-30",
+          "days": 501
+        }
+      },
+      "training_budget": {
+        "timesteps": 300000,
+        "episodes": null,
+        "max_step": null
+      },
+      "reward_config": {
+        "fee_rate": 0.001,
+        "cash_drag_coef": null,
+        "turnover_penalty": 0.0,
+        "reward_scale": 100.0,
+        "trend_hold_coef": null,
+        "trend_cash_penalty": null,
+        "market_crash_threshold": null
+      },
+      "model_path": "results/20260429_004006/models/sac_multi_ai_bull.pth",
+      "turbulence": {
+        "entry_threshold": null,
+        "exit_threshold": null
+      }
+    }
+  }
+}
