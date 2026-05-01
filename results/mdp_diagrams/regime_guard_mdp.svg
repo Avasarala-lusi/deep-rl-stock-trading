@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#26343a"/>
+    </marker>
+    <style>
+      .bg { fill: #f7f8f5; }
+      .title { font: 700 30px Arial, sans-serif; fill: #1f2d2f; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #4b5b60; }
+      .box { fill: #ffffff; stroke: #40505a; stroke-width: 2; rx: 8; }
+      .up { fill: #e8f1ed; stroke: #2f5d50; }
+      .down { fill: #f2e4df; stroke: #8b4c3b; }
+      .risk { fill: #eadfe9; stroke: #70436f; }
+      .neutral { fill: #e2edf7; stroke: #355e83; }
+      .label { font: 700 18px Arial, sans-serif; fill: #172326; }
+      .small { font: 15px Arial, sans-serif; fill: #243033; }
+      .mono { font: 14px Consolas, monospace; fill: #263337; }
+      .arrow { stroke: #26343a; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="760"/>
+  <text class="title" x="60" y="58">Regime and Crash-Guard Logic</text>
+  <text class="subtitle" x="60" y="86">These flags are hidden environment memory that change the effective action and reward shaping in the single-stock MDP.</text>
+
+  <rect class="box neutral" x="480" y="145" width="320" height="135"/>
+  <text class="label" x="520" y="182">Normal trading</text>
+  <text class="small" x="520" y="214">Agent-selected target weight is used.</text>
+  <text class="small" x="520" y="242">No regime bonus unless a trend flag is active.</text>
+
+  <rect class="box up" x="95" y="382" width="325" height="190"/>
+  <text class="label" x="130" y="420">Uptrend active</text>
+  <text class="mono" x="130" y="454">entry:</text>
+  <text class="small" x="130" y="480">Close &gt; SMA20</text>
+  <text class="small" x="130" y="506">SMA20 rising over 5 days</text>
+  <text class="small" x="130" y="532">SMA20 &gt; SMA60</text>
+  <text class="small" x="130" y="558">Reward favors higher stock weight.</text>
+
+  <rect class="box down" x="480" y="382" width="325" height="190"/>
+  <text class="label" x="515" y="420">Downtrend active</text>
+  <text class="mono" x="515" y="454">entry:</text>
+  <text class="small" x="515" y="480">Close &lt; SMA20</text>
+  <text class="small" x="515" y="506">SMA20 falling over 5 days</text>
+  <text class="small" x="515" y="532">SMA20 &lt; SMA60</text>
+  <text class="small" x="515" y="558">Reward favors cash exposure.</text>
+
+  <rect class="box risk" x="865" y="382" width="325" height="190"/>
+  <text class="label" x="900" y="420">Risk-off override</text>
+  <text class="mono" x="900" y="454">trigger:</text>
+  <text class="small" x="900" y="480">turbulence &gt; entry threshold</text>
+  <text class="small" x="900" y="506">and market return &lt;= -2%</text>
+  <text class="small" x="900" y="532">Forces w_new = 0.0</text>
+  <text class="small" x="900" y="558">Treated as downtrend for reward.</text>
+
+  <rect class="box" x="360" y="635" width="560" height="75"/>
+  <text class="label" x="395" y="667">Break / recovery exits</text>
+  <text class="small" x="395" y="694">Uptrend breaks when Close &lt; SMA20 and SMA20 is falling; downtrend breaks on the mirrored condition; risk-off exits below the turbulence recovery threshold.</text>
+
+  <path class="arrow" d="M520 280 C435 315 340 350 260 382"/>
+  <path class="arrow" d="M640 280 C640 320 640 344 640 382"/>
+  <path class="arrow" d="M760 280 C850 315 945 350 1025 382"/>
+  <path class="arrow dash" d="M258 382 C330 315 410 275 480 220"/>
+  <path class="arrow dash" d="M642 382 C642 330 642 300 642 280"/>
+  <path class="arrow dash" d="M1028 382 C950 315 875 275 800 220"/>
+  <path class="arrow" d="M257 572 C335 625 438 645 522 635"/>
+  <path class="arrow" d="M642 572 L642 635"/>
+  <path class="arrow" d="M1028 572 C945 625 842 645 758 635"/>
+</svg>

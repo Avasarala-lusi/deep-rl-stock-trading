@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f3a3f"/>
+    </marker>
+    <style>
+      .bg { fill: #f7f8f5; }
+      .title { font: 700 30px Arial, sans-serif; fill: #1f2d2f; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #4b5b60; }
+      .box { fill: #ffffff; stroke: #40505a; stroke-width: 2; rx: 8; }
+      .state { fill: #e8f1ed; stroke: #2f5d50; }
+      .action { fill: #f4ead6; stroke: #8a6534; }
+      .reward { fill: #eadfe9; stroke: #70436f; }
+      .market { fill: #e2edf7; stroke: #355e83; }
+      .label { font: 700 17px Arial, sans-serif; fill: #172326; }
+      .small { font: 15px Arial, sans-serif; fill: #243033; }
+      .mono { font: 14px Consolas, monospace; fill: #263337; }
+      .arrow { stroke: #2f3a3f; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="760"/>
+  <text class="title" x="60" y="58">MultiStockTradingEnv MDP</text>
+  <text class="subtitle" x="60" y="86">A continuous portfolio-control MDP over n assets; actions are projected onto the long-only fully invested simplex.</text>
+
+  <rect class="box market" x="55" y="135" width="280" height="200"/>
+  <text class="label" x="85" y="172">Aligned multi-stock data</text>
+  <text class="small" x="85" y="206">Tickers share common dates.</text>
+  <text class="small" x="85" y="232">Each asset has Close plus:</text>
+  <text class="mono" x="85" y="258">price_sma_ratio, macd, adx,</text>
+  <text class="mono" x="85" y="282">rsi, cci</text>
+  <text class="small" x="85" y="312">Benchmark turbulence_z is portfolio-level.</text>
+
+  <rect class="box state" x="400" y="115" width="380" height="270"/>
+  <text class="label" x="430" y="152">Observation s_t</text>
+  <text class="mono" x="430" y="186">shape = n + n*5 + n*3 + 1</text>
+  <text class="mono" x="430" y="220">[ current_weights[1..n],</text>
+  <text class="mono" x="430" y="244">  technical_features per ticker,</text>
+  <text class="mono" x="430" y="268">  ret_1d, ret_5d, vol_20d per ticker,</text>
+  <text class="mono" x="430" y="292">  turbulence_z ]</text>
+  <text class="small" x="430" y="332">For NVDA/JPM/JNJ, n=3 and obs_dim=28.</text>
+
+  <rect class="box action" x="860" y="130" width="360" height="230"/>
+  <text class="label" x="890" y="168">Action a_t</text>
+  <text class="mono" x="890" y="202">Box(0, 1), shape=(n,)</text>
+  <text class="small" x="890" y="238">The raw vector is clipped nonnegative.</text>
+  <text class="small" x="890" y="266">Then normalized so weights sum to 1.</text>
+  <text class="mono" x="890" y="298">w_new = action / sum(action)</text>
+  <text class="small" x="890" y="330">If all zeros: use equal-weight portfolio.</text>
+
+  <rect class="box" x="860" y="455" width="360" height="205"/>
+  <text class="label" x="890" y="492">Transition to s_{t+1}</text>
+  <text class="mono" x="890" y="526">turnover = sum(|w_new - w_old|)</text>
+  <text class="mono" x="890" y="552">gross_ret = dot(w_new, asset_returns)</text>
+  <text class="mono" x="890" y="578">portfolio_ret = gross_ret - fee_rate*turnover</text>
+  <text class="small" x="890" y="616">Portfolio value is updated multiplicatively.</text>
+
+  <rect class="box reward" x="400" y="465" width="380" height="190"/>
+  <text class="label" x="430" y="502">Reward r_t</text>
+  <text class="mono" x="430" y="536">safe_return = max(1 + portfolio_ret, 1e-8)</text>
+  <text class="mono" x="430" y="562">log_return = log(safe_return)</text>
+  <text class="mono" x="430" y="588">reward = 100 * (log_return</text>
+  <text class="mono" x="430" y="614">                - turnover_penalty*turnover)</text>
+
+  <rect class="box" x="55" y="470" width="280" height="170"/>
+  <text class="label" x="85" y="506">Episode mechanics</text>
+  <text class="small" x="85" y="540">Random start index on reset.</text>
+  <text class="small" x="85" y="568">Initial weights are equal-weight.</text>
+  <text class="small" x="85" y="596">terminated = False</text>
+  <text class="small" x="85" y="624">truncated at 252 steps.</text>
+
+  <path class="arrow" d="M335 235 C360 235 375 235 400 235"/>
+  <path class="arrow" d="M780 245 C815 245 835 245 860 245"/>
+  <path class="arrow" d="M1040 360 L1040 455"/>
+  <path class="arrow" d="M860 558 C830 558 810 558 780 558"/>
+  <path class="arrow" d="M400 558 C370 558 350 558 335 558"/>
+  <path class="arrow dash" d="M195 470 C195 405 195 370 195 335"/>
+  <path class="arrow dash" d="M590 465 C590 430 590 410 590 385"/>
+</svg>
