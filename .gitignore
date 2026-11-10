@@ -5,3 +5,7 @@ checkpoint_report_lusizhan_zhang664.docx
 ./results/mdp_diagrams
 ./git-daily-workflow.md
 ./.ipynb_checkpoints
+# Local experiment archives and editor files
+/historical/
+.ipynb_checkpoints/
+.DS_Store
