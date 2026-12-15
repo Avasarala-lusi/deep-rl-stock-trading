@@ -1,0 +1,5 @@
+run_id,window,ddqn_return%,ppo_return%,td3_return%,ppo_multi_return%,td3_multi_return%,sac_multi_return%,nvda_return%,spy_return%,equal_weight_return%,ddqn_sharpe,ppo_sharpe,td3_sharpe,ppo_multi_sharpe,td3_multi_sharpe,sac_multi_sharpe,ddqn_val_sharpe,ppo_val_sharpe,td3_val_sharpe,ppo_multi_val_sharpe,td3_multi_val_sharpe,sac_multi_val_sharpe,ensemble_single,ensemble_multi
+20261215_174854,normal,21.33,18.23,83.69,26.33,-13.95,2.13,18.83,24.34,21.9,0.301,0.338,1.22,0.519,-0.309,0.039,1.29,1.739,1.58,2.458,1.819,2.026,ppo,ppo_multi
+20261215_174854,covid,195.21,159.99,391.1,110.73,94.14,127.57,391.61,50.92,144.75,1.462,1.664,1.537,1.242,0.923,1.13,0.567,1.466,1.353,1.941,1.899,1.668,ppo,ppo_multi
+20261215_174854,bear,30.56,43.21,64.47,30.13,-20.67,13.99,64.64,2.65,24.34,0.321,0.588,0.449,0.53,-0.295,0.24,1.765,1.868,1.815,2.36,1.592,1.353,ppo,ppo_multi
+20261215_174854,ai_bull,128.16,124.28,304.93,141.2,132.92,113.67,289.56,48.95,141.2,1.015,1.487,1.393,2.12,1.549,1.925,2.638,2.753,2.689,2.548,1.219,2.321,ppo,ppo_multi
